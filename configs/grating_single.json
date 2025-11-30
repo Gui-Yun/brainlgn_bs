@@ -1,0 +1,46 @@
+{
+  "manifest": {
+    "$BASE_DIR": ".",
+    "$OUTPUT_DIR": "$BASE_DIR/results"
+  },
+  "run": {
+    "frame_rate": 1000.0,
+    "backend": "brainstate",
+    "separable": true,
+    "downsample": 1,
+    "base_seed": 0
+  },
+  "inputs": {
+    "module": "grating",
+    "row_size": 120,
+    "col_size": 240,
+    "duration": 1.0,
+    "gray_screen_dur": 0.2,
+    "cpd": 0.04,
+    "temporal_f": 4.0,
+    "theta": 0.0,
+    "contrast": 0.8
+  },
+  "neuron": {
+    "spatial": {
+      "sigma": [3.0, 3.0],
+      "translate": [0.0, 0.0]
+    },
+    "temporal": {
+      "weights": [0.8, -0.3],
+      "kpeaks": [15.0, 45.0],
+      "delays": [0, 20]
+    },
+    "amplitude": 1.5,
+    "transfer": {
+      "bias": 0.8
+    }
+  },
+  "output": {
+    "output_dir": "$OUTPUT_DIR",
+    "rates_h5": "rates.h5",
+    "spikes_csv": "spikes.csv",
+    "spikes_h5": "spikes.h5",
+    "overwrite_output_dir": true
+  }
+}

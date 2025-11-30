@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "$BASE_DIR": ".",
+    "$OUTPUT_DIR": "$BASE_DIR/results_large_short"
+  },
+  "run": {
+    "frame_rate": 1000.0,
+    "backend": "brainstate",
+    "separable": true,
+    "downsample": 1,
+    "base_seed": 42
+  },
+  "inputs": {
+    "module": "grating",
+    "row_size": 120,
+    "col_size": 240,
+    "duration": 0.05,
+    "gray_screen_dur": 0.01,
+    "cpd": 0.04,
+    "temporal_f": 4.0,
+    "theta": 0.0,
+    "contrast": 0.8
+  },
+  "layout": {
+    "X_grids": 20,
+    "Y_grids": 10,
+    "X_len": 240.0,
+    "Y_len": 120.0
+  },
+  "cell_types": [
+    {
+      "name": "sON",
+      "population": "LGN",
+      "n_per_tile": 5,
+      "spatial": {
+        "sigma_range": [2.0, 3.0]
+      },
+      "temporal": {
+        "weights": [0.6, -0.4],
+        "kpeaks": [15.0, 45.0],
+        "delays": [0, 20],
+        "jitter_percent": 0.05
+      },
+      "amplitude_range": [1.0, 2.0],
+      "transfer": {
+        "bias_range": [0.5, 1.0]
+      }
+    }
+  ],
+  "output": {
+    "output_dir": "$OUTPUT_DIR",
+    "spikes_h5": "spikes.h5",
+    "spikes_csv": "spikes.csv",
+    "rates_h5": "rates.h5",
+    "overwrite_output_dir": true
+  }
+}
