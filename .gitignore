@@ -1,0 +1,15 @@
+# Bytecode / cache
+__pycache__/
+*.py[cod]
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Local results/outputs
+results*/
+configs/results*/
+configs/results_*/*
+
+# Logs/temp
+*.log
+*.tmp
